@@ -56,9 +56,15 @@ namespace itolib.Behaviours.Detectors
         [SerializeField] private float proximityRange = 0.0f;
 
         /// <summary>
+        ///     Whether to count the entirety of a <c>Collider</c> hit as part of the <c>SightSensor</c> or not, if both are present on the same object.
+        /// </summary>
+        [Tooltip("Whether to count the entirety of a Collider hit as part of the SightSensor or not, if both are present on the same object.")]
+        [SerializeField] private bool checkCollider;
+
+        /// <summary>
         ///     <c>LayerMask</c> for all layers that should block line of sight detection.
         /// </summary>
-        [Space(10f)]
+        [Space(10.0f)]
         [Header("Layer Mask")]
         [Tooltip("LayerMask for all layers that should block line of sight detection.")]
         [SerializeField] private LayerMask layerMask;
@@ -74,6 +80,11 @@ namespace itolib.Behaviours.Detectors
         ///     Time passed since the last line of sight detection.
         /// </summary>
         private float timer;
+
+        /// <summary>
+        ///     Cached <c>GameObject</c> for this sensor.
+        /// </summary>
+        private GameObject sensorContainer = null!;
 
         /// <summary>
         ///     Cached <c>Transform</c> for this sensor.
@@ -120,7 +131,8 @@ namespace itolib.Behaviours.Detectors
         /// </summary>
         private void Awake()
         {
-            // Cache sensor Transform.
+            // Cache sensor GameObject and Transform components.
+            sensorContainer = gameObject;
             sensorTransform = transform;
         }
 
@@ -163,7 +175,8 @@ namespace itolib.Behaviours.Detectors
 
                 // Check if player has line of sight with the sensor.
                 if (!attachedPlayer.HasLineOfSightToPosition(targetPosition, attachedPlayerCameraTransform.position,
-                    sqrDistance, lookAngle, sqrRange, sqrProximityRange, layerMask))
+                    sqrDistance, lookAngle, sqrRange, sqrProximityRange, layerMask)
+                    && (!checkCollider || attachedPlayer.hit.collider == null || !attachedPlayer.hit.collider.gameObject == sensorContainer))
                 {
                     return;
                 }

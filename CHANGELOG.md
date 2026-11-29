@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.10.1]
+
+WIP
+
+- Added `checkCollider` field to `SightSensor`, to count the entirety of a `Collider` hit as part of the sensor, if both are on the same object.
+
 ## [v0.10.0]
 
 Long overdue update! Lots of internal refactoring, requested changes, additional features, and bug fixes.
