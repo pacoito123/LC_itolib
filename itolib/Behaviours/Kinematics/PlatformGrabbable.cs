@@ -16,7 +16,7 @@ namespace itolib.Behaviours.Kinematics
         ///     Ramping speed for moving the attached player towards the target position.
         /// </summary>
         /// <remarks>If left at <c>0</c>, the player will be immediately moved to the target position without any smoothing.</remarks>
-        [Space(10.0f)]
+        [Space(5.0f)]
         [Header("Platform Grabbable")]
         [Tooltip("Ramping speed for moving the attached player towards the target position. If left at '0', the player will be immediately moved to the target "
             + "position without any smoothing.")]

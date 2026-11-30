@@ -29,7 +29,6 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     Whether to play the disconnect sound effect or not.
         /// </summary>
-        [Space(5.0f)]
         [Header("Apparatus Sequence")]
         [Tooltip("Whether to play the disconnect sound effect or not.")]
         [SerializeField] protected bool playDisconnectSFX = true;
@@ -97,7 +96,6 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     Callback invoked when the Apparatus is activated, at the start of the round.
         /// </summary>
-        [field: Space(5.0f)]
         [field: Header("Apparatus Events")]
         [field: Tooltip("Callback invoked when the Apparatus is activated, at the start of the round.")]
         [field: SerializeField] public UnityEvent OnApparatusActivate { get; private set; } = new();
@@ -135,7 +133,6 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     Whether the item should keep its material variant when reloading the save file or not.
         /// </summary>
-        [field: Space(5.0f)]
         [field: Header("Item Grabbable")]
         [field: Tooltip("Whether the item should keep its material variant when reloading the save file or not.")]
         [field: SerializeField] public bool SaveMaterialVariant { get; set; }
@@ -155,7 +152,6 @@ namespace itolib.Behaviours.Grabbables
         ///     Callback invoked when the item is activated (<c>LMB</c>), with the first parameter being whether the item has already been used up or not, and the
         ///     second parameter being whether the button is being held down or not.
         /// </summary>
-        [field: Space(5.0f)]
         [field: Header("Grabbable Events")]
         [field: Tooltip("Callback invoked when the item is activated (LMB), with the first parameter being whether the item has already been used up or not, "
             + "and the second parameter being whether the button is being held down or not.")]

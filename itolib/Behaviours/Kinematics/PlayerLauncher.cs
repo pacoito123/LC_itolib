@@ -46,7 +46,7 @@ namespace itolib.Behaviours.Kinematics
         ///     List of forces to apply to the attached player.
         /// </summary>
         /// <remarks>If multiple forces are specified, they are all combined and applied in unison.</remarks>
-        [Space(10.0f)]
+        [Space(5.0f)]
         [Header("Player Launcher")]
         [Tooltip("List of forces to apply to the attached player. If multiple forces are specified, they are all combined and applied in unison.")]
         [SerializeField] private LaunchParameters[]? forcesToApply;

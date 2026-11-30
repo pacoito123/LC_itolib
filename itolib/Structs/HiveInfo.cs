@@ -26,7 +26,6 @@ namespace itolib.Structs
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
         [Header("Hive Override")]
         [Tooltip("")]
         public bool overrideHive;

@@ -32,6 +32,7 @@ namespace itolib.Behaviours.Kinematics
         ///    Position and rotation to be used for sitting players.
         /// </summary>
         /// <remarks>If left empty, the <c>Transform</c> of the object this component is attached to will be used.</remarks>
+        [Space(5.0f)]
         [Header("Player Seater")]
         [Tooltip("Position and rotation to be used for sitting players. If left empty, the Transform of the object this component is attached to will be used.")]
         [SerializeField] private Transform? seatPosition;

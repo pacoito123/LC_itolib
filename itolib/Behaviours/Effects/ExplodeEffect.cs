@@ -17,6 +17,7 @@ namespace itolib.Behaviours.Effects
         ///     Explosion prefab to spawn upon triggering.
         /// </summary>
         /// <remarks><b>NOTE:</b> Can be left blank to spawn the vanilla explosion effect.</remarks>
+        [Space(5.0f)]
         [Header("Explode Effect")]
         [Tooltip("Explosion prefab to spawn upon triggering. NOTE: Can be left blank to spawn the vanilla explosion effect.")]
         [SerializeField] private GameObject? explosionPrefab;
@@ -107,7 +108,7 @@ namespace itolib.Behaviours.Effects
         /// <summary>
         ///     <c>LayerMask</c> for all layers that should block damage from the explosion.
         /// </summary>
-        [Space(10.0f)]
+        [Space(3.0f)]
         [Header("Layer Mask")]
         [Tooltip("LayerMask for all layers that should block damage from the explosion.")]
         [SerializeField] private LayerMask coverMask;

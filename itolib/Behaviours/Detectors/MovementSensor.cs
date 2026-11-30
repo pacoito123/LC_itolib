@@ -16,6 +16,7 @@ namespace itolib.Behaviours.Detectors
         /// <summary>
         ///     Cooldown interval between each movement detection, in seconds.
         /// </summary>
+        [Space(5.0f)]
         [Header("Movement Sensor")]
         [Tooltip("Cooldown interval between each movement detection, in seconds.")]
         [Min(0.0f)]

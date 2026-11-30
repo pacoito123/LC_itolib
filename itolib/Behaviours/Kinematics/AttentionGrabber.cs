@@ -22,6 +22,7 @@ namespace itolib.Behaviours.Kinematics
         /// <summary>
         ///     Approximate time for horizontal camera rotation to be fully complete, in seconds. Can be set to <c>-1</c> to disable.
         /// </summary>
+        [Space(5.0f)]
         [Header("Attention Grabber")]
         [Tooltip("Approximate time for horizontal camera rotation to be fully complete, in seconds. Can be set to '-1' to disable.")]
         [Min(-1.0f)]

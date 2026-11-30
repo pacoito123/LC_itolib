@@ -45,7 +45,6 @@ namespace itolib.Behaviours.Helpers
         /// <summary>
         ///     Mode in which this <c>SpecificDoorway</c> should handle connecting to any <c>Doorway</c> with a matching <c>Tag</c>.
         /// </summary>
-        [field: Space(5.0f)]
         [field: Header("Tags")]
         [field: Tooltip("Mode in which this specific Doorway should handle connecting to any Doorway with a matching Tag.")]
         [field: SerializeField] public DungeonFlow.TagConnectionMode DoorwayTagConnectionMode { get; private set; } = DungeonFlow.TagConnectionMode.Reject;

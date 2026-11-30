@@ -50,7 +50,6 @@ namespace itolib.Behaviours.Grabbables
         ///     Callback invoked when the item is activated (<c>LMB</c>), with the first parameter being whether the item has already been used up or not, and the
         ///     second parameter being whether the button is being held down or not.
         /// </summary>
-        [field: Space(5.0f)]
         [field: Header("Grabbable Events")]
         [field: Tooltip("Callback invoked when the item is activated (LMB), with the first parameter being whether the item has already been used up or not, "
             + "and the second parameter being whether the button is being held down or not.")]

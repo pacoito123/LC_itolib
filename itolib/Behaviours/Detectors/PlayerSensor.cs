@@ -15,6 +15,7 @@ namespace itolib.Behaviours.Detectors
         /// <summary>
         ///     TODO.
         /// </summary>
+        [Space(5.0f)]
         [Header("Player Sensor")]
         [Tooltip("")]
         [SerializeField] private bool onlyAffectLocalPlayer;
@@ -22,7 +23,6 @@ namespace itolib.Behaviours.Detectors
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5)]
         [Header("Events")]
         [Tooltip("")]
         [SerializeField] private UnityEvent<PlayerControllerB> onPlayersAliveEach = new();

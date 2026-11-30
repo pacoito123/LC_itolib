@@ -28,7 +28,6 @@ namespace itolib.Behaviours.Effects
         ///     Distance-based angle required to be considered within line of sight of the fear source, in degrees (<c>0°</c> to <c>180°</c>).
         /// </summary>
         /// <remarks><c>0</c> is as close to the fear source as possible, <c>1</c> is at maximum range from it.</remarks>
-        [Space(5.0f)]
         [Tooltip("Distance-based angle required to be considered within line of sight of the fear source, in degrees ('0°' to '180°'). '0' is as close to the fear "
             + "source as possible, '1' is at maximum range from it.")]
         [SerializeField] private AnimationCurve angleCurve = AnimationCurve.Linear(0.0f, 45.0f, 1.0f, 5.0f);
@@ -56,7 +55,7 @@ namespace itolib.Behaviours.Effects
         /// <summary>
         ///     <c>LayerMask</c> for all layers that should block line of sight with the fear source.
         /// </summary>
-        [Space(10.0f)]
+        [Space(3.0f)]
         [Header("Layer Mask")]
         [Tooltip("LayerMask for all layers that should block line of sight with the fear source.")]
         [SerializeField] private LayerMask layerMask;

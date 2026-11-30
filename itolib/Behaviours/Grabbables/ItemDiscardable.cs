@@ -36,7 +36,6 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     Callback invoked when the item is discarded.
         /// </summary>
-        [Space(5.0f)]
         [Header("Events")]
         [Tooltip("Callback invoked when the item is discarded.")]
         [SerializeField] private UnityEvent<PlayerControllerB> onDiscardItem = new();
@@ -70,7 +69,6 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     Whether to despawn the item after being discarded or not.
         /// </summary>
-        [Space(5.0f)]
         [Header("Despawn")]
         [Tooltip("Whether to despawn the item after being discarded or not.")]
         [SerializeField] private bool despawnOnDiscard = false;
@@ -95,7 +93,6 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     Callback invoked when the despawn timer for the item starts.
         /// </summary>
-        [Space(5.0f)]
         [Header("Events")]
         [Tooltip("Callback invoked when the despawn timer for the item starts.")]
         [SerializeField] private UnityEvent onDespawnTimerStart = new();

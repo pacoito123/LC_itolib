@@ -41,7 +41,6 @@ namespace itolib.Behaviours.Kinematics
         /// <summary>
         ///     List of pivots to rotate towards the tracker.
         /// </summary>
-        [Space(5.0f)]
         [Tooltip("List of pivots to rotate towards the tracker.")]
         [SerializeField] private RotationPivot[]? pivotsToRotate;
 

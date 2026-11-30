@@ -12,6 +12,7 @@ namespace itolib.Behaviours.Props
         /// <summary>
         ///     TODO.
         /// </summary>
+        [Space(5.0f)]
         [Header("Connector Merger")]
         [Tooltip("")]
         [Min(0.0f)]

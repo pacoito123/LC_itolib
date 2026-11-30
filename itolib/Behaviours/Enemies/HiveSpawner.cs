@@ -36,6 +36,7 @@ namespace itolib.Behaviours.Enemies
         /// <summary>
         ///     TODO.
         /// </summary>
+        [Space(5.0f)]
         [Header("Hive Spawner")]
         [Tooltip("")]
         [SerializeField] private string overrideHiveItem = string.Empty;
@@ -84,7 +85,6 @@ namespace itolib.Behaviours.Enemies
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
         [Header("Scan Node")]
         [Tooltip("")]
         [SerializeField] private bool overrideBeesScanNode;
@@ -110,7 +110,6 @@ namespace itolib.Behaviours.Enemies
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
         [Header("Events")]
         [Tooltip("")]
         [SerializeField] private UnityEvent<GrabbableObject> onHiveSpawned = new();

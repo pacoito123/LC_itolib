@@ -96,6 +96,7 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     TODO.
         /// </summary>
+        [Space(5.0f)]
         [Header("Item Targetable")]
         [Tooltip("")]
         [SerializeField] protected GrabbableObject? item;
@@ -109,7 +110,6 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
         [Header("Trajectory")]
         [Tooltip("")]
         [Min(0.0f)]
@@ -139,7 +139,6 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
         [Header("Curves")]
         [Tooltip("")]
         [SerializeField] protected AnimationCurve? fallCurve;
@@ -159,8 +158,8 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
-        [Header("Collision")]
+        [Space(3.0f)]
+        [Header("Layer Mask")]
         [Tooltip("")]
         [SerializeField] protected LayerMask collisionMask;
 

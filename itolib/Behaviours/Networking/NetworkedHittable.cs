@@ -24,7 +24,6 @@ namespace itolib.Behaviours.Networking
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
         [Header("Events")]
         [Tooltip("")]
         [SerializeField] protected UnityEvent onHit = new();

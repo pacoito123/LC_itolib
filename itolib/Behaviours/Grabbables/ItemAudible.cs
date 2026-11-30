@@ -33,7 +33,6 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(3.0f)]
         [Tooltip("")]
         [SerializeField] private AudioClip[]? audioClips;
 
@@ -46,7 +45,6 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(3.0f)]
         [Header("Audio Properties")]
         [Tooltip("")]
         [Min(0.0f)]

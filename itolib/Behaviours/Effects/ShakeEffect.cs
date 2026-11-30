@@ -35,7 +35,6 @@ namespace itolib.Behaviours.Effects
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
         [Header("Shake Effect")]
         [Tooltip("")]
         [SerializeField] private ScreenShakeType shakeType;

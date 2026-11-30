@@ -17,7 +17,7 @@ namespace itolib.Behaviours.Effects
         ///     <c>Collider</c> for the hinderance region.
         /// </summary>
         /// <remarks><b>NOTE:</b> Only needed for player drowning purposes.</remarks>
-        [Space(10.0f)]
+        [Space(5.0f)]
         [Header("Player Hinderer")]
         [Tooltip("Collider for the hinderance region. NOTE: Only needed for player drowning purposes.")]
         [SerializeField] private Collider? hindererCollider;

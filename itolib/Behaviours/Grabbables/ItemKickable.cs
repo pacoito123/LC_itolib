@@ -28,7 +28,6 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
         [Header("Events")]
         [Tooltip("")]
         [SerializeField] private UnityEvent<PlayerControllerB> onPlayerKick = new();

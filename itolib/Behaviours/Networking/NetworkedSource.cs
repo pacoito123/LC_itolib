@@ -71,7 +71,6 @@ namespace itolib.Behaviours.Networking
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(3.0f)]
         [Header("Audio Properties")]
         [Tooltip("")]
         [Range(0.0f, 4.0f)]
@@ -101,7 +100,6 @@ namespace itolib.Behaviours.Networking
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(3.0f)]
         [Header("Audible Properties")]
         [Tooltip("")]
         [Min(0.0f)]
@@ -130,7 +128,6 @@ namespace itolib.Behaviours.Networking
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(3.0f)]
         [Header("Walkie Properties")]
         [Tooltip("")]
         [SerializeField] private bool transmitOverWalkie = true;

@@ -38,7 +38,7 @@ namespace itolib.Behaviours.Detectors
         /// <summary>
         ///     <c>LayerMask</c> for all layers that should block shot detection.
         /// </summary>
-        [Space(10.0f)]
+        [Space(3.0f)]
         [Header("Layer Mask")]
         [Tooltip("LayerMask for all layers that should block shot detection.")]
         [SerializeField] private LayerMask layerMask;

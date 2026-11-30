@@ -44,7 +44,6 @@ namespace itolib.Behaviours.Props
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
         [Header("Gift Overrides")]
         [Tooltip("")]
         [SerializeField] private ParticleSystem[]? poofParticleOverrides;
@@ -64,7 +63,6 @@ namespace itolib.Behaviours.Props
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
         [Header("Scan Node")]
         [Tooltip("")]
         [SerializeField] private bool overrideGiftScanNode;

@@ -13,7 +13,7 @@ namespace itolib.Behaviours.Effects
         ///     The speed at which to drain the player's items.
         /// </summary>
         /// <remarks>Can be set to <c>0</c> to disable automatic battery draining, or set to a negative value to charge batteries instead.</remarks>
-        [Space(10.0f)]
+        [Space(5.0f)]
         [Header("Player Electrode")]
         [Tooltip("The speed at which to drain the player's items. Can be set to '0' to disable automatic battery draining, or set to a negative value to "
             + "charge batteries instead.")]

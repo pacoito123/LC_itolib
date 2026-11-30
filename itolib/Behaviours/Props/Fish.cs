@@ -111,7 +111,7 @@ namespace itolib.Behaviours.Props
         /// <summary>
         ///     Fish.
         /// </summary>
-        [Space(10.0f)]
+        [Header("Fish")]
         [Tooltip("Fish.")]
         [SerializeField] private List<Transform?>? spawnLocations;
 
@@ -148,6 +148,7 @@ namespace itolib.Behaviours.Props
         /// <summary>
         ///     Fish.
         /// </summary>
+        [Header("Fish")]
         [Tooltip("Fish.")]
         [SerializeField] private bool useLocalRotation = true;
 

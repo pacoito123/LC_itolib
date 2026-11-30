@@ -102,7 +102,6 @@ namespace itolib.Behaviours.Props
         ///     Minimum value for spawned scrap items.
         /// </summary>
         /// <remarks>Can be left at <c>-1</c> to disable value overriding.</remarks>
-        [Space(5.0f)]
         [Header("Item Properties")]
         [Tooltip("Minimum value for spawned scrap items. Can be left at '-1' to disable value overriding.")]
         [Min(-1)]
@@ -137,7 +136,6 @@ namespace itolib.Behaviours.Props
         /// <summary>
         ///     Whether spawned scrap should fall to the ground or not.
         /// </summary>
-        [Space(5.0f)]
         [Header("Position and Rotation")]
         [Tooltip("Whether spawned scrap should fall to the ground or not.")]
         [SerializeField] private bool fallToGround = true;
@@ -157,7 +155,6 @@ namespace itolib.Behaviours.Props
         /// <summary>
         ///     Whether spawned scrap items should have every <c>AudioSource</c> in it stopped or not.
         /// </summary>
-        [Space(5.0f)]
         [Header("Other")]
         [Tooltip("Whether spawned scrap items should have every audio source in it stopped or not.")]
         [SerializeField] private bool muteSpawnedScrap;
@@ -172,7 +169,7 @@ namespace itolib.Behaviours.Props
         ///     Whether to use the current moon's loot pool as the scrap item spawns or not.
         /// </summary>
         /// <remarks>Deprecated. Should be ignored.</remarks>
-        [Space(10.0f)]
+        [Space(5.0f)]
         [Header("== DEPRECATED ==")]
         [Tooltip("(Deprecated) Use 'addMoonScrapSpawns' field instead.")]
         [Obsolete("Use 'addMoonScrapSpawns' field instead.")]

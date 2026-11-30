@@ -34,14 +34,13 @@ namespace itolib.Behaviours.Networking
         /// <summary>
         ///     Position offset to apply to the start of the <c>Linecast</c>.
         /// </summary>
-        [Space(3.0f)]
         [Tooltip("Position offset to apply to the start of the Linecast.")]
         [SerializeField] private Vector3 startOffset = Vector3.up;
 
         /// <summary>
         ///     Layers able to be hit by the <c>Linecast</c>.
         /// </summary>
-        [Space(10.0f)]
+        [Space(3.0f)]
         [Header("Layer Mask")]
         [Tooltip("Layers able to be hit by the Linecast.")]
         [SerializeField] private LayerMask layerMask;

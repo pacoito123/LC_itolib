@@ -148,8 +148,8 @@ namespace itolib.Behaviours.Grabbables
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(10f)]
-        [Header("Collision")]
+        [Space(5.0f)]
+        [Header("Layer Masks")]
         [Tooltip("")]
         [SerializeField] private LayerMask shovelMask;
 

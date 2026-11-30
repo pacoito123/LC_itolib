@@ -17,7 +17,7 @@ namespace itolib
         /// <summary>
         ///     BepInEx Plugin information.
         /// </summary>
-        public const string PLUGIN_GUID = "pacoito.itolib", PLUGIN_NAME = "itolib", VERSION = "0.10.0";
+        public const string PLUGIN_GUID = "pacoito.itolib", PLUGIN_NAME = "itolib", VERSION = "0.10.1";
         internal static new ManualLogSource Logger => field ??= BepInEx.Logging.Logger.CreateLogSource(PLUGIN_NAME);
         internal static Harmony Harmony => field ??= new(PLUGIN_GUID);
 

@@ -16,6 +16,7 @@ namespace itolib.Behaviours.Detectors
         /// <summary>
         ///     Cooldown interval between each line of sight detection, in seconds.
         /// </summary>
+        [Space(5.0f)]
         [Header("Sight Sensor")]
         [Tooltip("Cooldown interval between each line of sight detection, in seconds.")]
         [Min(0.0f)]
@@ -64,7 +65,7 @@ namespace itolib.Behaviours.Detectors
         /// <summary>
         ///     <c>LayerMask</c> for all layers that should block line of sight detection.
         /// </summary>
-        [Space(10.0f)]
+        [Space(3.0f)]
         [Header("Layer Mask")]
         [Tooltip("LayerMask for all layers that should block line of sight detection.")]
         [SerializeField] private LayerMask layerMask;

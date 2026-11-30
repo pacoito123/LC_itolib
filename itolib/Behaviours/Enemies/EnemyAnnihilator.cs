@@ -41,7 +41,6 @@ namespace itolib.Behaviours.Enemies
         /// <summary>
         ///     TODO.
         /// </summary>
-        [Space(5.0f)]
         [Header("Events")]
         [Tooltip("")]
         [SerializeField] private UnityEvent<EnemyAI> onEnemyHit = new();

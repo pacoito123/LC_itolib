@@ -60,7 +60,7 @@ namespace itolib.Behaviours.Interactables
         ///     Amount of credits required to perform the transaction. Set to -1 to disable purchasing altogether.
         /// </summary>
         [Space(5.0f)]
-        [Header("Purchasable Object")]
+        [Header("Interact Purchasable")]
         [Tooltip("Amount of credits required to perform the transaction. Set to -1 to disable purchasing altogether.")]
         [Range(-1, 10000)]
         public int price = -1;

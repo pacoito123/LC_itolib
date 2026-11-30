@@ -60,7 +60,6 @@ namespace itolib.Behaviours.Events
         /// <summary>
         ///     Callback invoked when the weight event is successfully triggered after a weight check.
         /// </summary>
-        [Space(5.0f)]
         [Header("Events")]
         [Tooltip("Callback invoked when the weight event is triggered after a weight check.")]
         [SerializeField] private UnityEvent<PlayerControllerB> onCheckSuccess = new();

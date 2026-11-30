@@ -27,6 +27,7 @@ namespace itolib.Behaviours.Props
         /// <summary>
         ///     TODO.
         /// </summary>
+        [Space(5.0f)]
         [Header("Prefab Spawner")]
         [Tooltip("")]
         [SerializeField] private string networkPrefabName = string.Empty;

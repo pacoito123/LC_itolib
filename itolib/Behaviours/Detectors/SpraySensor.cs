@@ -55,6 +55,7 @@ namespace itolib.Behaviours.Detectors
         /// <summary>
         ///     List of thresholds for things to occur upon spraying a certain amount of times.
         /// </summary>
+        [Space(5.0f)]
         [Header("Spray Sensor")]
         [Tooltip("List of thresholds for things to occur upon spraying a certain amount of times.")]
         [SerializeField] private List<SprayThreshold> sprayThresholds = [];
@@ -75,7 +76,6 @@ namespace itolib.Behaviours.Detectors
         ///     Distance-based angle required for the spray to be considered within line of sight, in degrees (<c>0°</c> to <c>180°</c>).
         /// </summary>
         /// <remarks><c>0</c> is as close to the sensor as possible, <c>1</c> is at maximum range from the sensor.</remarks>
-        [Space(5.0f)]
         [Tooltip("Distance-based angle required for the spray to be considered within line of sight, in degrees ('0°' to '180°'). '0' is as close to the sensor "
             + "as possible, '1' is at maximum range from the sensor.")]
         [SerializeField] private AnimationCurve angleCurve = AnimationCurve.Linear(0.0f, 45.0f, 1.0f, 5.0f);
@@ -97,7 +97,7 @@ namespace itolib.Behaviours.Detectors
         /// <summary>
         ///     <c>LayerMask</c> for all layers that should block spray detection.
         /// </summary>
-        [Space(10.0f)]
+        [Space(3.0f)]
         [Header("Layer Mask")]
         [Tooltip("LayerMask for all layers that should block spray detection.")]
         [SerializeField] private LayerMask layerMask;

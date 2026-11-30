@@ -26,7 +26,6 @@ namespace itolib.Behaviours.Animations
         /// <summary>
         ///     Whether positions should update only when the <c>LineRenderer</c> is visible or not.
         /// </summary>
-        [Space(5.0f)]
         [Header("Other")]
         [Tooltip("Whether positions should update only when the LineRenderer is visible or not.")]
         [SerializeField] private bool disableWhenCulled = true;

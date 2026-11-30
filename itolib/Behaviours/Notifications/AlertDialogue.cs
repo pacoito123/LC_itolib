@@ -43,7 +43,6 @@ namespace itolib.Behaviours.Notifications
         /// <summary>
         ///     Whether the dialogue box opening sound effect should be replaced or not.
         /// </summary>
-        [Space(5.0f)]
         [Header(header: "SFX")]
         [Tooltip("Whether the dialogue box opening sound effect should be replaced or not.")]
         public bool overrideOpenSFX;
@@ -69,7 +68,6 @@ namespace itolib.Behaviours.Notifications
         /// <summary>
         ///     Whether this dialogue box entry should only be displayed once or not.
         /// </summary>
-        [field: Space(5.0f)]
         [field: Header(header: "Other")]
         [field: Tooltip("Whether this dialogue box entry should only be displayed once or not.")]
         [field: SerializeField] public bool SingleUse { get; set; }
@@ -115,7 +113,7 @@ namespace itolib.Behaviours.Notifications
         ///     List of every <c>DialogueEntry</c> to display to alerted players, either sequentially or individually.
         /// </summary>
         /// <remarks>Deprecated. Should be ignored.</remarks>
-        [Space(10.0f)]
+        [Space(5.0f)]
         [Header("== DEPRECATED ==")]
         [Tooltip("[Deprecated] List of every dialogue entry to display to alerted players, either sequentially or individually.")]
         [SerializeField] private DialogueEntry[]? dialogueEntries;

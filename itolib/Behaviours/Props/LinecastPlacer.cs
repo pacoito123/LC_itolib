@@ -14,8 +14,8 @@ namespace itolib.Behaviours.Props
         /// <summary>
         ///     Whether to move this object to the point intersecting with the <c>Linecast</c> or not, if there is one.
         /// </summary>
+        [Space(5.0f)]
         [Header("Linecast Placer")]
-        [Space(3.0f)]
         [Header("Hit Position")]
         [Tooltip("Whether to move this object to the point intersecting with the Linecast or not, if there is one.")]
         [SerializeField] private bool moveToHit = true;
@@ -36,7 +36,6 @@ namespace itolib.Behaviours.Props
         /// <summary>
         ///     Whether to align this object's rotation with the point intersecting with the <c>Linecast</c> or not, if there is one.
         /// </summary>
-        [Space(3.0f)]
         [Header("Hit Rotation")]
         [Tooltip("Whether to align this object's rotation with the point intersecting with the <c>Linecast</c> or not, if there is one.")]
         [SerializeField] private bool alignToHit = true;
@@ -57,7 +56,6 @@ namespace itolib.Behaviours.Props
         /// <summary>
         ///     Whether to disable the script after placing or not.
         /// </summary>
-        [Space(3.0f)]
         [Header("Other")]
         [Tooltip("Whether to disable the script after placing or not.")]
         [SerializeField] private bool disableOnPlace = true;

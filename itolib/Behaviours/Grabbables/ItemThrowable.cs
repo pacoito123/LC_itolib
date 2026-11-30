@@ -16,7 +16,6 @@ namespace itolib.Behaviours.Grabbables
         /// </summary>
         [Space(5.0f)]
         [Header("Item Throwable")]
-        [Space(5.0f)]
         [Header("Events")]
         [Tooltip("")]
         [SerializeField] private UnityEvent<PlayerControllerB> onThrowStart = new();

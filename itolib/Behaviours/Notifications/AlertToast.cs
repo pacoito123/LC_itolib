@@ -50,7 +50,6 @@ namespace itolib.Behaviours.Notifications
         /// <summary>
         ///     Whether the toast opening sound effect (which depends on selected <c>ToastType</c>) should be replaced or not.
         /// </summary>
-        [Space(5.0f)]
         [Header(header: "SFX")]
         [Tooltip("Whether the toast opening sound effect (which depends on selected toast type) should be replaced or not.")]
         public bool overrideOpenSFX;
@@ -70,7 +69,6 @@ namespace itolib.Behaviours.Notifications
         /// <summary>
         ///     Whether this toast entry should only be displayed once or not.
         /// </summary>
-        [field: Space(5.0f)]
         [field: Header(header: "Other")]
         [field: Tooltip("Whether this toast entry should only be displayed once or not.")]
         [field: SerializeField] public bool SingleUse { get; set; }

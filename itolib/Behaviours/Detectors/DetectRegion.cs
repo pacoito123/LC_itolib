@@ -88,7 +88,7 @@ namespace itolib.Behaviours.Detectors
         /// <summary>
         ///     Layers within which to search for overlapping objects of type <c><typeparamref name="T"/></c>.
         /// </summary>
-        [Space(10.0f)]
+        [Space(3.0f)]
         [Header("Layer Mask")]
         [Tooltip("Layers within which to search for overlapping objects of the defined type.")]
         [SerializeField] protected LayerMask layerMask;

@@ -38,6 +38,7 @@ namespace itolib.Behaviours.Detectors
         /// <summary>
         ///     TODO.
         /// </summary>
+        [Header("Filter Events")]
         [Tooltip("")]
         public UnityEvent<int> onReachedAmount = new();
 
@@ -92,6 +93,7 @@ namespace itolib.Behaviours.Detectors
         /// <summary>
         ///     TODO.
         /// </summary>
+        [Space(5.0f)]
         [Header("Enemy Sensor")]
         [Tooltip("")]
         [SerializeField] private EnemyFilter[]? enemyFilters;

@@ -33,7 +33,6 @@ namespace itolib.Behaviours.Events
         /// <summary>
         ///     Callback invoked when <c>FacilityMeltdown</c> starts its countdown.
         /// </summary>
-        [Space(5.0f)]
         [Header("Compatibility")]
         [Tooltip("Callback invoked when FacilityMeltdown starts its countdown.")]
         [SerializeField] private UnityEvent onFacilityMeltdown = new();
