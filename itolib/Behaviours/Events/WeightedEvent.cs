@@ -37,6 +37,14 @@ namespace itolib.Behaviours.Events
         /// <inheritdoc/>
         [field: Tooltip("Whether this specific entry can be used more than once or not.")]
         [field: SerializeField] public bool SingleUse { get; set; }
+
+        /// <summary>
+        ///     Whether to sync this event triggering with all other clients or not, if spawned.
+        /// </summary>
+        /// <remarks><b>NOTE:</b> Disabling this will desync single use state (if enabled) and any applied weight modifiers (if there are any).</remarks>
+        [Tooltip("Whether to sync this event triggering with all other clients or not, if spawned. NOTE: Disabling this will "
+            + "desync single use state (if enabled) and any applied weight modifiers (if there are any).")]
+        public bool syncEvent = true;
     }
 
     /// <summary>
@@ -263,7 +271,7 @@ namespace itolib.Behaviours.Events
                 {
                     entry.onEvent.Invoke();
 
-                    if (IsSpawned)
+                    if (entry.syncEvent && IsSpawned)
                     {
                         InvokeEventRpc(weightIndex);
                     }

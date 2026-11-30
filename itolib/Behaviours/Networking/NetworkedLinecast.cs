@@ -66,6 +66,13 @@ namespace itolib.Behaviours.Networking
         [SerializeField] private UnityEvent<T> onObjectHit = new();
 
         /// <summary>
+        ///     Whether to sync <c>Linecast</c> failing to hit a <c>Collider</c> with all other clients or not.
+        /// </summary>
+        [Header("Event Networking")]
+        [Tooltip("Whether to sync Linecast failing to hit a Collider with all other clients or not.")]
+        [SerializeField] private bool syncLinecastFail = true;
+
+        /// <summary>
         ///     <c>RaycastHit</c> result after performing the <c>Linecast</c>.
         /// </summary>
         protected RaycastHit hit;
@@ -201,7 +208,7 @@ namespace itolib.Behaviours.Networking
                     return false;
                 }
 
-                if (IsSpawned) // TODO: Separate local field?
+                if (syncLinecastFail && IsSpawned)
                 {
                     // Invoke failed Linecast callback on all clients.
                     FailedCastRpc();

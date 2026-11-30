@@ -180,6 +180,15 @@ namespace itolib.Behaviours.Effects
         [SerializeField] private UnityEvent<PlayerControllerB> onHinderStop = new();
 
         /// <summary>
+        ///     Whether to sync player hindered state with all other clients or not.
+        /// </summary>
+        /// <remarks><b>NOTE:</b> This includes syncing player drunkness value and playing water splashing particles as well.</remarks>
+        [Header("Event Networking")]
+        [Tooltip("Whether to sync player hindered state with all other clients or not. NOTE: This includes syncing player drunkness value "
+            + "and playing water splashing particles as well.")]
+        [SerializeField] private bool syncPlayerHindering = true;
+
+        /// <summary>
         ///     Vanilla player sinking <c>AnimationCurve</c>.
         /// </summary>
         private static AnimationCurve? defaultPlayerSinkingCurve;
@@ -285,7 +294,7 @@ namespace itolib.Behaviours.Effects
                     attachedPlayer.drunknessInertia = Mathf.Clamp(attachedPlayer.drunknessInertia + (Time.deltaTime / 1.75f * drunknessSpeed), 0.1f, 3.0f);
                     attachedPlayer.increasingDrunknessThisFrame = true;
 
-                    if (IsSpawned)
+                    if (syncPlayerHindering && IsSpawned)
                     {
                         // Sync drunk state every 0.5 seconds (arbitrary).
                         if (syncDrunkStateTimer >= 0.5f)
@@ -406,7 +415,7 @@ namespace itolib.Behaviours.Effects
             // Hinder player for the local client.
             HinderPlayerLocal(player, stop);
 
-            if (IsSpawned) // TODO: Separate local field?
+            if (syncPlayerHindering && IsSpawned)
             {
                 // Hinder player for all other clients.
                 HinderPlayerRpc(player, stop);
@@ -557,7 +566,7 @@ namespace itolib.Behaviours.Effects
             // Play water splash effect for the local client.
             PlayWaterSplashLocal(player, smallSplash);
 
-            if (IsSpawned) // TODO: Separate local field?
+            if (syncPlayerHindering && IsSpawned)
             {
                 // Play water splash effect for all other clients.
                 PlayWaterSplashRpc(player, smallSplash);

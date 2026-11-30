@@ -47,6 +47,13 @@ namespace itolib.Behaviours.Detectors
         [SerializeField] protected UnityEvent<PlayerControllerB> onMovementDetected = new();
 
         /// <summary>
+        ///     Whether to sync movement detection with all other clients or not, even if attaching locally.
+        /// </summary>
+        [Header("Event Networking")]
+        [Tooltip("Whether to sync movement detection with all other clients or not, even if attaching locally.")]
+        [SerializeField] protected bool syncMovementDetected = true;
+
+        /// <summary>
         ///     Time passed since the last movement detection.
         /// </summary>
         private float timer;
@@ -215,7 +222,7 @@ namespace itolib.Behaviours.Detectors
             // Trigger movement detection on the local client.
             PlayerMovedLocal(player);
 
-            if (IsSpawned) // TODO: Separate local effect field?
+            if (syncMovementDetected && IsSpawned)
             {
                 // Send movement detection to all other clients.
                 PlayerMovedRpc(player);

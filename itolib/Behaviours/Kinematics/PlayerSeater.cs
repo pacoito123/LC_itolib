@@ -118,6 +118,13 @@ namespace itolib.Behaviours.Kinematics
         [SerializeField] private UnityEvent<PlayerControllerB> onPlayerUnsit = new();
 
         /// <summary>
+        ///     Whether to sync player sitting and unsitting with all other clients or not, even if attaching locally.
+        /// </summary>
+        [Header("Event Networking")]
+        [Tooltip("Whether to sync player sitting and unsitting with all other clients or not, even if attaching locally.")]
+        [SerializeField] private bool syncPlayerSitUnsit = true;
+
+        /// <summary>
         ///     <c>Transform</c> to be used by sitting players.
         /// </summary>
         private Transform targetTransform = null!;
@@ -244,7 +251,7 @@ namespace itolib.Behaviours.Kinematics
             // Sit player down on the local client.
             PlayerSitLocal(player, unsit);
 
-            if (IsSpawned) // TODO: Separate local field?
+            if (syncPlayerSitUnsit && IsSpawned)
             {
                 // Sit player down on all other clients.
                 PlayerSitRpc(player, unsit);

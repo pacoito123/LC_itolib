@@ -63,6 +63,12 @@ namespace itolib.Behaviours.Props
         [SerializeField] private bool disableOnPlace = true;
 
         /// <summary>
+        ///     Whether to sync placement position and rotation targets after a successful <c>Linecast</c> with all other clients or not.
+        /// </summary>
+        [Tooltip("Whether to sync placement position and rotation targets after a successful Linecast with all other clients or not.")]
+        [SerializeField] private bool syncPlacementTarget = true;
+
+        /// <summary>
         ///     Position and rotation prior to performing the <c>Linecast</c>.
         /// </summary>
         private TransformInfo previousInfo;
@@ -229,7 +235,7 @@ namespace itolib.Behaviours.Props
             // Place object for the local client.
             PlaceObjectLocal(position, rotation, previousInfo);
 
-            if (IsSpawned) // TODO: Separate local field?
+            if (syncPlacementTarget && IsSpawned)
             {
                 // Place object for all other clients.
                 PlaceObjectRpc(new(position, rotation), previousInfo);

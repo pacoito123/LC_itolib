@@ -66,6 +66,13 @@ namespace itolib.Behaviours.Networking
         [SerializeField] protected UnityEvent<PlayerControllerB> onKnifeHitLocal = new();
 
         /// <summary>
+        ///     Whether to sync hits performed with all other clients or not, if spawned.
+        /// </summary>
+        [Header("Event Networking")]
+        [Tooltip("Whether to sync hits performed with all other clients or not, if spawned.")]
+        [SerializeField] protected bool syncHitPerformed = true;
+
+        /// <summary>
         ///     TODO.
         /// </summary>
         /// <param name="force"></param>
@@ -111,7 +118,7 @@ namespace itolib.Behaviours.Networking
         {
             PerformHitLocal(hitInfo);
 
-            if (IsSpawned)
+            if (syncHitPerformed && IsSpawned)
             {
                 PerformHitRpc(hitInfo);
             }

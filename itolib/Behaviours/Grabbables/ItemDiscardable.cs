@@ -60,6 +60,14 @@ namespace itolib.Behaviours.Grabbables
         [SerializeField] private UnityEvent<PlayerControllerB> onDiscardItemsAll = new();
 
         /// <summary>
+        ///     Whether to sync item discarding with all other clients or not, if spawned.
+        /// </summary>
+        /// <remarks><b>NOTE:</b> Disabling this may potentially cause some desyncs.</remarks>
+        [Header("Event Networking")]
+        [Tooltip("Whether to sync item discarding with all other clients or not, if spawned. NOTE: Disabling this may potentially cause some desyncs.")]
+        [SerializeField] private bool syncItemDiscarding = true;
+
+        /// <summary>
         ///     Whether to despawn the item after being discarded or not.
         /// </summary>
         [Space(5.0f)]
@@ -151,7 +159,7 @@ namespace itolib.Behaviours.Grabbables
             // Discard item on the local client.
             ForceDropItemLocal(item.playerHeldBy, slot, inHand, dropAll);
 
-            if (IsSpawned)
+            if (syncItemDiscarding && IsSpawned)
             {
                 // Send item being discarded to all other clients.
                 ForceDropItemRpc(item.playerHeldBy, slot, inHand, dropAll);
@@ -319,7 +327,7 @@ namespace itolib.Behaviours.Grabbables
             // Switch item to discard on the local client.
             SwitchDiscardItemLocal(replacingItem);
 
-            if (IsSpawned)
+            if (syncItemDiscarding && IsSpawned)
             {
                 // Send item to discard switch to all other clients.
                 SwitchDiscardItemRpc(replacingItem);

@@ -72,6 +72,13 @@ namespace itolib.Behaviours.Events
         [SerializeField] private UnityEvent<PlayerControllerB> onCheckFail = new();
 
         /// <summary>
+        ///     Whether to sync weight check results with all other clients or not, even if attaching locally.
+        /// </summary>
+        [Header("Event Networking")]
+        [Tooltip("Whether to sync weight checks with all other clients or not, even if attaching locally.")]
+        [SerializeField] private bool syncWeightCheck = true;
+
+        /// <summary>
         ///     Time passed since the last weight check.
         /// </summary>
         private float timer;
@@ -186,7 +193,7 @@ namespace itolib.Behaviours.Events
             // Invoke weight event on the local client.
             InvokeEventLocal(player, !trigger);
 
-            if (IsSpawned) // TODO: Separate local effect field?
+            if (syncWeightCheck && IsSpawned)
             {
                 // Send weight event to all other clients.
                 InvokeEventRpc(player, !trigger);

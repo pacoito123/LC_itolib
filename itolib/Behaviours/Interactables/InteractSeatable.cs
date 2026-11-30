@@ -15,7 +15,7 @@ namespace itolib.Behaviours.Interactables
     public class InteractSeatable : InteractTrigger
     {
         /// <summary>
-        ///     Action required for the player to stop sitting down. See 'UnityEngine.InputSystem.Key' for number values.
+        ///     Action required for the player to stop sitting down. See <c>UnityEngine.InputSystem.Key</c> for number values.
         /// </summary>
         [Space(5.0f)]
         [Header("Interact Seatable")]
@@ -25,6 +25,7 @@ namespace itolib.Behaviours.Interactables
         /// <summary>
         ///     TODO.
         /// </summary>
+        [Header("Events")]
         [Tooltip("")]
         [SerializeField] private UnityEvent onPlayerSit = new();
 
@@ -33,6 +34,13 @@ namespace itolib.Behaviours.Interactables
         /// </summary>
         [Tooltip("")]
         [SerializeField] private UnityEvent onPlayerStand = new();
+
+        /// <summary>
+        ///     Whether to sync player sitting and unsitting with all other clients or not.
+        /// </summary>
+        [Header("Event Networking")]
+        [Tooltip("Whether to sync player sitting and unsitting with all other clients or not.")]
+        [SerializeField] private bool syncPlayerSitUnsit = true;
 
         /// <summary>
         ///     The player currently sitting on this object.
@@ -84,13 +92,16 @@ namespace itolib.Behaviours.Interactables
         /// </summary>
         private void Awake()
         {
-            onInteractEarlyOtherClients.AddListener(player =>
+            if (syncPlayerSitUnsit)
             {
-                if (IsSpawned && sittingPlayer == null && player.IsLocalClient())
+                onInteractEarlyOtherClients.AddListener(player =>
                 {
-                    SetPlayerOnSeatRpc(player);
-                }
-            });
+                    if (IsSpawned && sittingPlayer == null && player.IsLocalClient())
+                    {
+                        SetPlayerOnSeatRpc(player);
+                    }
+                });
+            }
 
             // Check if local player exists.
             if (GameNetworkManager.Instance == null || GameNetworkManager.Instance.localPlayerController == null)
@@ -144,7 +155,7 @@ namespace itolib.Behaviours.Interactables
             {
                 ExitChairLocal(true);
 
-                if (IsSpawned)
+                if (syncPlayerSitUnsit && IsSpawned)
                 {
                     ExitChairRpc(teleport: true);
                 }

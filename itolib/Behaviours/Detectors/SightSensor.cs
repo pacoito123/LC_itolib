@@ -77,6 +77,13 @@ namespace itolib.Behaviours.Detectors
         [SerializeField] private UnityEvent<PlayerControllerB> onSightDetected = new();
 
         /// <summary>
+        ///     Whether to sync sight detection with all other clients or not, even if attaching locally.
+        /// </summary>
+        [Header("Event Networking")]
+        [Tooltip("Whether to sync sight detection with all other clients or not, even if attaching locally.")]
+        [SerializeField] private bool syncSightDetected = true;
+
+        /// <summary>
         ///     Time passed since the last line of sight detection.
         /// </summary>
         private float timer;
@@ -195,7 +202,7 @@ namespace itolib.Behaviours.Detectors
             // Trigger line of sight detection on the local client.
             SightDetectedLocal(player);
 
-            if (IsSpawned) // TODO: Separate local effect field?
+            if (syncSightDetected && IsSpawned)
             {
                 // Send line of sight detection to all other clients.
                 SightDetectedRpc(player);

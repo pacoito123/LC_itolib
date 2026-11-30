@@ -103,7 +103,7 @@ namespace itolib.Behaviours.Props
         {
             CollectLogLocal(player);
 
-            if (IsSpawned)
+            if (IsSpawned) // TODO: Separate local effect 
             {
                 CollectLogRpc(player);
             }
