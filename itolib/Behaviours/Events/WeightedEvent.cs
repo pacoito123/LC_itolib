@@ -37,14 +37,6 @@ namespace itolib.Behaviours.Events
         /// <inheritdoc/>
         [field: Tooltip("Whether this specific entry can be used more than once or not.")]
         [field: SerializeField] public bool SingleUse { get; set; }
-
-        /// <summary>
-        ///     Whether to sync this event triggering with all other clients or not, if spawned.
-        /// </summary>
-        /// <remarks><b>NOTE:</b> Disabling this will desync single use state (if enabled) and any applied weight modifiers (if there are any).</remarks>
-        [Tooltip("Whether to sync this event triggering with all other clients or not, if spawned. NOTE: Disabling this will "
-            + "desync single use state (if enabled) and any applied weight modifiers (if there are any).")]
-        public bool syncEvent = true;
     }
 
     /// <summary>
@@ -77,6 +69,12 @@ namespace itolib.Behaviours.Events
         [field: Header("Weighted Event")]
         [field: Tooltip("List of weighted entries of type WeightedEventEntry.")]
         [field: SerializeField] public WeightedEventEntry[]? WeightedEntries { get; set; }
+
+        /// <summary>
+        ///     Whether to sync events triggering with all other clients or not, if spawned.
+        /// </summary>
+        [Tooltip("Whether to sync events triggering with all other clients or not, if spawned.")]
+        [SerializeField] private bool syncEvents = true;
 
         /// <inheritdoc/>
         [field: Tooltip("Desired activation time for the initial weighted roll.")]
@@ -271,7 +269,7 @@ namespace itolib.Behaviours.Events
                 {
                     entry.onEvent.Invoke();
 
-                    if (entry.syncEvent && IsSpawned)
+                    if (syncEvents && IsSpawned)
                     {
                         InvokeEventRpc(weightIndex);
                     }
