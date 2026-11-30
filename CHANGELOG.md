@@ -6,6 +6,7 @@ WIP
 
 - Added `checkCollider` field to `SightSensor`, to count the entirety of a `Collider` hit as part of the sensor, if both are on the same object.
 - Added some fields to a handful of scripts to toggle networking for a few specific things that were otherwise always synced (if spawned).
+- Fixed `OutOfBoundsAdjuster` not properly working in a few cases, when placed on a moon.
 
 ## [v0.10.0]
 

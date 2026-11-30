@@ -23,12 +23,7 @@ namespace itolib.Behaviours.Helpers
         /// </summary>
         private void OnEnable()
         {
-            if (RoundManager.Instance == null || RoundManager.Instance.dungeonGenerator == null)
-            {
-                return;
-            }
-
-            RoundManager.Instance.dungeonGenerator.Generator?.OnGenerationStatusChanged += MoveOutOfBoundsTrigger;
+            DungeonGenerator.OnAnyDungeonGenerationStatusChanged += MoveOutOfBoundsTrigger;
         }
 
         /// <summary>
@@ -36,12 +31,7 @@ namespace itolib.Behaviours.Helpers
         /// </summary>
         private void OnDisable()
         {
-            if (RoundManager.Instance == null || RoundManager.Instance.dungeonGenerator == null)
-            {
-                return;
-            }
-
-            RoundManager.Instance.dungeonGenerator.Generator?.OnGenerationStatusChanged -= MoveOutOfBoundsTrigger;
+            DungeonGenerator.OnAnyDungeonGenerationStatusChanged -= MoveOutOfBoundsTrigger;
 
             OutOfBoundsPatch.currentOutOfBoundsHeight = float.MaxValue; // Gets reset to '-600' at the end of the frame.
         }
