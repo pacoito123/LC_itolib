@@ -108,7 +108,7 @@ namespace itolib.Behaviours.Detectors
         /// </summary>
         protected override void Reset()
         {
-            layerMask = LayerMask.NameToLayer("Enemies");
+            layerMask = 1 << LayerMask.NameToLayer("Enemies");
 
             /* if (TryGetComponent(out Collider collider))
             {

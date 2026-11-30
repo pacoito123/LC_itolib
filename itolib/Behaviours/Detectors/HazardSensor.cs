@@ -14,7 +14,7 @@ namespace itolib.Behaviours.Detectors
         protected override void Reset()
         {
             maxObjects = 8;
-            layerMask = LayerMask.NameToLayer("MapHazards");
+            layerMask = 1 << LayerMask.NameToLayer("MapHazards");
 
             base.Reset();
         }

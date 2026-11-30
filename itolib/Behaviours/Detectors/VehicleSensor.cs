@@ -14,7 +14,7 @@ namespace itolib.Behaviours.Detectors
         protected override void Reset()
         {
             maxObjects = 16;
-            layerMask = LayerMask.GetMask("Vehicle");
+            layerMask = 1 << LayerMask.NameToLayer("Vehicle");
 
             base.Reset();
         }

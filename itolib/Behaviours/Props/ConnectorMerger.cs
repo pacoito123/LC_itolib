@@ -47,7 +47,7 @@ namespace itolib.Behaviours.Props
         protected override void Reset()
         {
             maxObjects = 8;
-            layerMask = LayerMask.NameToLayer("Room");
+            layerMask = 1 << LayerMask.NameToLayer("Room");
 
             base.Reset();
         }
