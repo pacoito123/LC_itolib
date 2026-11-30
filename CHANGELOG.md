@@ -2,11 +2,11 @@
 
 ## [v0.10.1]
 
-WIP
+Couple neat small additions and a fix.
 
 - Added `checkCollider` field to various line of sight based scripts, to count the entirety of a `Collider` hit as part of it, if both are on the same object.
-- Added some fields to a handful of scripts to toggle networking for a few specific things that were otherwise always synced (if spawned).
-- Fixed `OutOfBoundsAdjuster` not properly working in a few cases, when placed on a moon.
+- Added some fields to a handful of scripts to toggle networking for certain things that are otherwise always synced (if spawned).
+- Fixed `OutOfBoundsAdjuster` not properly working when placed directly on a scene.
 
 ## [v0.10.0]
 
