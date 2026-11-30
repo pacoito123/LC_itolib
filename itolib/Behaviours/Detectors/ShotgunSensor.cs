@@ -36,6 +36,12 @@ namespace itolib.Behaviours.Detectors
         [SerializeField] private float proximityRange = 0.0f;
 
         /// <summary>
+        ///     Whether to count the entirety of a <c>Collider</c> hit as part of the <c>ShotgunSensor</c> or not, if both are present on the same object.
+        /// </summary>
+        [Tooltip("Whether to count the entirety of a Collider hit as part of the ShotgunSensor or not, if both are present on the same object.")]
+        [SerializeField] private bool checkCollider;
+
+        /// <summary>
         ///     <c>LayerMask</c> for all layers that should block shot detection.
         /// </summary>
         [Space(3.0f)]
@@ -51,6 +57,11 @@ namespace itolib.Behaviours.Detectors
         [Header("== DEPRECATED ==")]
         [Tooltip("(Deprecated) Minimum angle required for the shot to be considered within line of sight, in degrees.")]
         [SerializeField] private float shootAngle = -1.0f;
+
+        /// <summary>
+        ///     Cached <c>GameObject</c> for this sensor.
+        /// </summary>
+        private GameObject sensorContainer = null!;
 
         /// <summary>
         ///     Set some default values for shooting purposes.
@@ -71,6 +82,15 @@ namespace itolib.Behaviours.Detectors
             layerMask = LayerMask.GetMask("Default", "Room", "Foliage", "Colliders", "Terrain", "Vehicle");
 
             base.Reset();
+        }
+
+        /// <summary>
+        ///     Handle additional initialization.
+        /// </summary>
+        private void Awake()
+        {
+            // Cache sensor GameObject component.
+            sensorContainer = gameObject;
         }
 
         /// <summary>
@@ -104,10 +124,13 @@ namespace itolib.Behaviours.Detectors
                 sqrProximityRange = (proximityRange > 0.0f) ? (proximityRange * proximityRange) : -1.0f;
 
             // Obtain shoot detection angle from defined curve, at the current distance.
-            float shootAngle = (this.shootAngle < 0.0f) ? Math.Clamp(angleCurve.Evaluate(Mathf.Sqrt(sqrDistance / sqrRange)), 0.0f, 180.0f) : this.shootAngle;
+            float shootAngle = (this.shootAngle >= 0.0f) ? this.shootAngle // Use deprecated value, if it is set.
+                : Math.Clamp(angleCurve.Evaluate(Mathf.Sqrt(sqrDistance / sqrRange)), 0.0f, 180.0f);
 
             // Check if the player is within range and has unobstructed line of sight with the sensor.
-            if (!player.HasLineOfSightToPosition(pos, attachedPlayerCameraTransform.position, sqrDistance, shootAngle, sqrRange, sqrProximityRange, layerMask))
+            if (!player.HasLineOfSightToPosition(pos, attachedPlayerCameraTransform.position,
+                sqrDistance, shootAngle, sqrRange, sqrProximityRange, layerMask)
+                && (!checkCollider || player.hit.collider == null || player.hit.collider.gameObject == sensorContainer))
             {
                 return;
             }

@@ -95,6 +95,12 @@ namespace itolib.Behaviours.Detectors
         [SerializeField] private float proximityRange = 0.0f;
 
         /// <summary>
+        ///     Whether to count the entirety of a <c>Collider</c> hit as part of the <c>SpraySensor</c> or not, if both are present on the same object.
+        /// </summary>
+        [Tooltip("Whether to count the entirety of a Collider hit as part of the SpraySensor or not, if both are present on the same object.")]
+        [SerializeField] private bool checkCollider;
+
+        /// <summary>
         ///     <c>LayerMask</c> for all layers that should block spray detection.
         /// </summary>
         [Space(3.0f)]
@@ -117,6 +123,11 @@ namespace itolib.Behaviours.Detectors
         private int timesSprayed;
 
         /// <summary>
+        ///     Cached <c>GameObject</c> for this sensor.
+        /// </summary>
+        private GameObject sensorContainer = null!;
+
+        /// <summary>
         ///     Set some default values for spraying purposes.
         /// </summary>
         protected override void Reset()
@@ -135,6 +146,15 @@ namespace itolib.Behaviours.Detectors
             layerMask = LayerMask.GetMask("Default", "Room", "Foliage", "Colliders", "Terrain", "Vehicle");
 
             base.Reset();
+        }
+
+        /// <summary>
+        ///     Handle additional initialization.
+        /// </summary>
+        private void Awake()
+        {
+            // Cache sensor GameObject component.
+            sensorContainer = gameObject;
         }
 
         /// <summary>
@@ -179,10 +199,13 @@ namespace itolib.Behaviours.Detectors
                 sqrProximityRange = (proximityRange > 0.0f) ? (proximityRange * proximityRange) : -1.0f;
 
             // Obtain spray detection angle from defined curve, at the current distance.
-            float sprayAngle = (this.sprayAngle < 0.0f) ? Math.Clamp(angleCurve.Evaluate(Mathf.Sqrt(sqrDistance / sqrRange)), 0.0f, 180.0f) : this.sprayAngle;
+            float sprayAngle = (this.sprayAngle >= 0.0f) ? this.sprayAngle // Use deprecated value, if it is set.
+                : Math.Clamp(angleCurve.Evaluate(Mathf.Sqrt(sqrDistance / sqrRange)), 0.0f, 180.0f);
 
             // Check if the player is within range and has unobstructed line of sight with the sensor.
-            if (!player.HasLineOfSightToPosition(pos, attachedPlayerCameraTransform.position, sqrDistance, sprayAngle, sqrRange, sqrProximityRange, layerMask))
+            if (!player.HasLineOfSightToPosition(pos, attachedPlayerCameraTransform.position,
+                sqrDistance, sprayAngle, sqrRange, sqrProximityRange, layerMask)
+                && (!checkCollider || player.hit.collider == null || !player.hit.collider.gameObject == sensorContainer))
             {
                 return;
             }

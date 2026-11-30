@@ -1,3 +1,4 @@
+using GameNetcodeStuff;
 using itolib.Extensions;
 using System;
 using UnityEngine;
@@ -47,6 +48,12 @@ namespace itolib.Behaviours.Effects
         [SerializeField] private float proximityRange = 0.0f;
 
         /// <summary>
+        ///     Whether to count the entirety of a <c>Collider</c> hit as part of the fear source or not, if both are present on the same object.
+        /// </summary>
+        [Tooltip("Whether to count the entirety of a Collider hit as part of the fear source or not, if both are present on the same object.")]
+        [SerializeField] private bool checkCollider;
+
+        /// <summary>
         ///     Offset to apply to the fear source for the line of sight check.
         /// </summary>
         [Tooltip("Offset to apply to the fear source for the line of sight check.")]
@@ -68,6 +75,11 @@ namespace itolib.Behaviours.Effects
         [Header("== DEPRECATED ==")]
         [Tooltip("(Deprecated) Minimum angle required to be considered within line of sight of the fear source, in degrees ('0°' to '180°').")]
         [SerializeField] private float lookAngle = -1.0f;
+
+        /// <summary>
+        ///     Cached <c>GameObject</c> for the fear source.
+        /// </summary>
+        private GameObject inducerContainer = null!;
 
         /// <summary>
         ///     Cached <c>Transform</c> of the fear source.
@@ -97,7 +109,8 @@ namespace itolib.Behaviours.Effects
         /// </summary>
         private void Awake()
         {
-            // Cache fear source Transform.
+            // Cache fear source GameObject and Transform components.
+            inducerContainer = gameObject;
             inducerTransform = transform;
 
             // Check if local player exists.
@@ -137,9 +150,9 @@ namespace itolib.Behaviours.Effects
         /// <param name="requireLineOfSight">Whether to require line of sight or not.</param>
         public void IncreaseFearLevel(bool requireLineOfSight = false)
         {
-            // Check if local player exists.
-            if (GameNetworkManager.Instance == null || GameNetworkManager.Instance.localPlayerController == null
-                || localPlayerTransform == null || localPlayerCameraTransform == null)
+            PlayerControllerB? player = (GameNetworkManager.Instance != null) ? GameNetworkManager.Instance.localPlayerController : null;
+
+            if (player == null || localPlayerTransform == null || localPlayerCameraTransform == null)
             {
                 enabled = false;
 
@@ -161,11 +174,13 @@ namespace itolib.Behaviours.Effects
             if (requireLineOfSight)
             {
                 // Obtain fear angle from defined curve, at the current distance.
-                float lookAngle = (this.lookAngle < 0.0f) ? Math.Clamp(angleCurve.Evaluate(Mathf.Sqrt(sqrDistance / sqrRange)), 0.0f, 180.0f) : this.lookAngle;
+                float lookAngle = (this.lookAngle >= 0.0f) ? this.lookAngle // Use deprecated value, if it is set.
+                    : Math.Clamp(angleCurve.Evaluate(Mathf.Sqrt(sqrDistance / sqrRange)), 0.0f, 180.0f);
 
                 // Check if target position is within line of sight.
-                if (!GameNetworkManager.Instance.localPlayerController.HasLineOfSightToPosition(targetPosition, localPlayerCameraTransform.position,
-                    sqrDistance, lookAngle, sqrRange, sqrProximityRange, layerMask))
+                if (!player.HasLineOfSightToPosition(targetPosition, localPlayerCameraTransform.position,
+                    sqrDistance, lookAngle, sqrRange, sqrProximityRange, layerMask)
+                    && (!checkCollider || player.hit.collider == null || player.hit.collider.gameObject == inducerContainer))
                 {
                     return;
                 }
