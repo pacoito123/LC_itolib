@@ -457,12 +457,12 @@ namespace itolib.Behaviours.Effects
                 {
                     if (player.statusEffectAudio != null)
                     {
-                        player.statusEffectAudio.enabled = false;
+                        player.statusEffectAudio.mute = true;
                     }
 
                     if (player.IsLocalClient() && HUDManager.Instance != null && HUDManager.Instance.breathingUnderwaterAudio != null)
                     {
-                        HUDManager.Instance.breathingUnderwaterAudio.enabled = false;
+                        HUDManager.Instance.breathingUnderwaterAudio.mute = true;
                     }
                 }
 
@@ -519,12 +519,12 @@ namespace itolib.Behaviours.Effects
                 {
                     if (player.statusEffectAudio != null)
                     {
-                        player.statusEffectAudio.enabled = true;
+                        player.statusEffectAudio.mute = false;
                     }
 
                     if (player.IsLocalClient() && HUDManager.Instance != null && HUDManager.Instance.breathingUnderwaterAudio != null)
                     {
-                        HUDManager.Instance.breathingUnderwaterAudio.enabled = true;
+                        HUDManager.Instance.breathingUnderwaterAudio.mute = false;
                     }
                 }
 

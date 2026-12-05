@@ -8,6 +8,7 @@ WIP
   - Affected `MovementSensor`, `InteractSeatable`, and `PlatformGrabbable`.
   - Made player action finding for `PlayerSeater` a bit more reliable, too.
 - Fixed `checkCollider` field for line of sight based scripts not working properly.
+- Made `muteAudio` field in `PlayerHinderer` actually mute underwater/sinking `AudioSource` components, instead of disabling them.
 
 ## [v0.10.1]
 
