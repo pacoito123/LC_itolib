@@ -184,7 +184,7 @@ namespace itolib.Behaviours.Detectors
                 // Check if player has line of sight with the sensor.
                 if (!attachedPlayer.HasLineOfSightToPosition(targetPosition, attachedPlayerCameraTransform.position,
                     sqrDistance, lookAngle, sqrRange, sqrProximityRange, layerMask)
-                    && (!checkCollider || attachedPlayer.hit.collider == null || !attachedPlayer.hit.collider.gameObject == sensorContainer))
+                    && (!checkCollider || attachedPlayer.hit.collider == null || attachedPlayer.hit.collider.gameObject != sensorContainer))
                 {
                     return;
                 }

@@ -7,6 +7,7 @@ WIP
 - Fixed player actions sometimes not being obtained by scripts, in some cases.
   - Affected `MovementSensor`, `InteractSeatable`, and `PlatformGrabbable`.
   - Made player action finding for `PlayerSeater` a bit more reliable, too.
+- Fixed `checkCollider` field for line of sight based scripts not working properly.
 
 ## [v0.10.1]
 

@@ -180,7 +180,7 @@ namespace itolib.Behaviours.Effects
                 // Check if target position is within line of sight.
                 if (!player.HasLineOfSightToPosition(targetPosition, localPlayerCameraTransform.position,
                     sqrDistance, lookAngle, sqrRange, sqrProximityRange, layerMask)
-                    && (!checkCollider || player.hit.collider == null || player.hit.collider.gameObject == inducerContainer))
+                    && (!checkCollider || player.hit.collider == null || player.hit.collider.gameObject != inducerContainer))
                 {
                     return;
                 }
