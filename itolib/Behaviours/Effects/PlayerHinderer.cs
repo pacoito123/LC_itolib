@@ -249,9 +249,9 @@ namespace itolib.Behaviours.Effects
         /// <summary>
         ///     Obtain default vanilla values for resetting overrides.
         /// </summary>
-        protected override void Start()
+        private void Start()
         {
-            defaultPlayerSinkingCurve = StartOfRound.Instance != null ? StartOfRound.Instance.playerSinkingCurve : null;
+            defaultPlayerSinkingCurve = (StartOfRound.Instance != null) ? StartOfRound.Instance.playerSinkingCurve : null;
 
             if (TimeOfDay.Instance != null)
             {
@@ -269,8 +269,6 @@ namespace itolib.Behaviours.Effects
             {
                 waterSplashSmallFallValue = waterSplashBigFallValue;
             }
-
-            base.Start();
         }
 
         /// <summary>

@@ -4,8 +4,9 @@
 
 WIP
 
-- Fixed player actions sometimes not being obtained by a few scripts, in some cases.
+- Fixed player actions sometimes not being obtained by scripts, in some cases.
   - Affected `MovementSensor`, `InteractSeatable`, and `PlatformGrabbable`.
+  - Made player action finding for `PlayerSeater` a bit more reliable, too.
 
 ## [v0.10.1]
 

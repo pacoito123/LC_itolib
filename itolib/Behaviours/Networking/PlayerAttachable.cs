@@ -145,15 +145,6 @@ namespace itolib.Behaviours.Networking
         protected abstract bool DetachCondition(PlayerControllerB player);
 
         /// <summary>
-        ///     Start with the script disabled, as the <c>Update()</c> loop should only run while a player is attached.
-        /// </summary>
-        protected virtual void Start()
-        {
-            // Start disabled.
-            enabled = false;
-        }
-
-        /// <summary>
         ///     Attach upon coming into contact with a player.
         /// </summary>
         /// <param name="collider"><c>Collider</c> to attempt to attach.</param>

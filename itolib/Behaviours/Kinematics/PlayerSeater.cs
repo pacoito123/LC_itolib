@@ -163,23 +163,42 @@ namespace itolib.Behaviours.Kinematics
         /// <summary>
         ///     Handle additional initialization.
         /// </summary>
-        protected override void Start()
+        private void Awake()
         {
             targetTransform = (seatPosition != null) ? seatPosition : transform;
 
-            // Try obtain player action required for the player to unseat.
-            if (actionToUnseat.Length > 0 && !GameNetworkManager.Instance.localPlayerController.TryFindInputAction(out playerAction, actionToUnseat))
-            {
-                Plugin.Logger.LogWarning($"Could not find movement action '{actionToUnseat}' defined for PlayerSeater component in '{name}'!");
-            }
-
-            if (sittingAnimation.Length > 0)
+            if (!string.IsNullOrEmpty(sittingAnimation))
             {
                 // Get ID of the player sitting animation, if one is set.
                 sittingAnimationID = Animator.StringToHash(sittingAnimation);
             }
 
-            base.Start();
+            // Try obtain player action required for the player to unseat.
+            if (string.IsNullOrEmpty(value: actionToUnseat) || !GameNetworkManager.Instance.localPlayerController.TryFindInputAction(out playerAction, actionToUnseat))
+            {
+                Plugin.Logger.LogWarning($"Could not find movement action '{actionToUnseat}' defined for PlayerSeater component in '{name}'!");
+            }
+        }
+
+        /// <summary>
+        ///     Attempt to find player action every time the script is enabled (if missing).
+        /// </summary>
+        private void OnEnable()
+        {
+            // Check if local player exists.
+            if (GameNetworkManager.Instance == null || GameNetworkManager.Instance.localPlayerController == null)
+            {
+                return;
+            }
+
+            // Try obtain player action required for the player to unseat.
+            if (string.IsNullOrEmpty(value: actionToUnseat) || (playerAction == null && !GameNetworkManager.Instance.localPlayerController.TryFindInputAction(out playerAction, actionToUnseat)))
+            {
+                Plugin.Logger.LogWarning($"Could not find movement action '{actionToUnseat}' defined for PlayerSeater component in '{name}'!");
+
+                // Disable script if the player action was not found.
+                enabled = false;
+            }
         }
 
         /// <summary>
