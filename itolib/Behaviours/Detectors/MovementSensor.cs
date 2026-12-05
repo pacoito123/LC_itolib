@@ -117,7 +117,7 @@ namespace itolib.Behaviours.Detectors
             }
 
             // Try obtain player action that triggers this sensor, if it happens to be missing.
-            if (string.IsNullOrEmpty(actionToTrigger) || playerAction == null || !GameNetworkManager.Instance.localPlayerController.TryFindInputAction(out playerAction, actionToTrigger))
+            if (string.IsNullOrEmpty(actionToTrigger) || (playerAction == null && !GameNetworkManager.Instance.localPlayerController.TryFindInputAction(out playerAction, actionToTrigger)))
             {
                 Plugin.Logger.LogWarning($"Could not find movement action '{actionToTrigger}' defined for MovementSensor component in '{name}'!");
 

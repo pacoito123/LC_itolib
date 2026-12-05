@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.10.2]
+
+WIP
+
+- Fixed player actions sometimes not being obtained by a few scripts, in some cases.
+  - Affected `MovementSensor`, `InteractSeatable`, and `PlatformGrabbable`.
+
 ## [v0.10.1]
 
 Couple neat small additions and a fix.
