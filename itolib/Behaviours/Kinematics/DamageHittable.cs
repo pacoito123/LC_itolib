@@ -70,7 +70,7 @@ namespace itolib.Behaviours.Kinematics
         /// </summary>
         public void Start()
         {
-            healthConditions.Sort((conditionA, conditionB) => conditionB.healthAmount - conditionA.healthAmount);
+            healthConditions.Sort(static (conditionA, conditionB) => conditionB.healthAmount - conditionA.healthAmount);
         }
 
         /// <summary>

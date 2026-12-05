@@ -163,7 +163,7 @@ namespace itolib.Behaviours.Detectors
         private void Start()
         {
             // Sort thresholds by lowest to greatest number of sprays required.
-            sprayThresholds.Sort((thresholdA, thresholdB) => thresholdB.spraysRequired - thresholdA.spraysRequired);
+            sprayThresholds.Sort(static (thresholdA, thresholdB) => thresholdB.spraysRequired - thresholdA.spraysRequired);
         }
 
         /// <summary>
