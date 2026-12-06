@@ -2,6 +2,7 @@ using DunGen;
 using itolib.Enums;
 using itolib.Interfaces;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace itolib.Behaviours.Materials
@@ -78,6 +79,11 @@ namespace itolib.Behaviours.Materials
         private int swapIndex;
 
         /// <summary>
+        ///     TODO.
+        /// </summary>
+        private readonly List<Renderer> tempRenderers = [];
+
+        /// <summary>
         ///     Cache already-cast <c>IActivationScript</c> instance.
         /// </summary>
         private MaterialSwapper()
@@ -109,7 +115,7 @@ namespace itolib.Behaviours.Materials
             if (materialSwaps == null || materialSwaps.Length == 0)
             {
                 Plugin.Logger.LogWarning($"Could not perform material swapping, as there are no swaps defined for MaterialSwapper component in "
-                    + "GameObject '{gameObject.name}'.");
+                    + $"GameObject '{gameObject.name}'.");
 
                 return;
             }
@@ -142,18 +148,54 @@ namespace itolib.Behaviours.Materials
                         continue;
                     }
 
-                    if (swap.affectChildren)
+                    SwapMaterialsInGameObject(affectedObject, swap.searchKeyword, swap.replacementMaterial, swap.affectChildren);
+
+                    if (!affectedObject.TryGetComponent(out Terrain terrain)) // TODO: Maybe add field for this?
                     {
-                        foreach (Renderer renderer in affectedObject.GetComponentsInChildren<Renderer>())
+                        continue;
+                    }
+
+                    TerrainData? terrainData = terrain.terrainData;
+
+                    if (terrainData == null || terrainData.detailPrototypes == null || terrainData.detailPrototypes.Length == 0)
+                    {
+                        continue;
+                    }
+
+                    foreach (DetailPrototype detailPrototype in terrainData.detailPrototypes)
+                    {
+                        if (detailPrototype?.prototype != null)
                         {
-                            PerformSwap(renderer, swap.searchKeyword, swap.replacementMaterial);
+                            SwapMaterialsInGameObject(detailPrototype.prototype, swap.searchKeyword, swap.replacementMaterial);
                         }
                     }
-                    else if (affectedObject.TryGetComponent(out Renderer renderer))
-                    {
-                        PerformSwap(renderer, swap.searchKeyword, swap.replacementMaterial);
-                    }
+
+                    terrainData.RefreshPrototypes();
                 }
+            }
+        }
+
+        /// <summary>
+        ///     TODO.
+        /// </summary>
+        /// <param name="gameObject"></param>
+        /// <param name="searchKeyword"></param>
+        /// <param name="replacementMaterial"></param>
+        /// <param name="affectChildren"></param>
+        private void SwapMaterialsInGameObject(GameObject gameObject, string searchKeyword, Material replacementMaterial, bool affectChildren = true)
+        {
+            if (affectChildren)
+            {
+                gameObject.GetComponentsInChildren(includeInactive: true, tempRenderers);
+            }
+            else
+            {
+                gameObject.GetComponents(tempRenderers);
+            }
+
+            foreach (Renderer renderer in tempRenderers)
+            {
+                PerformSwap(renderer, searchKeyword, replacementMaterial);
             }
         }
 
