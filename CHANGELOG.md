@@ -4,6 +4,7 @@
 
 WIP
 
+- Added `submergePlayer` field to `PlayerHinderer`, for acting as water while neither slowing down nor drowning the player.
 - Fixed player actions sometimes not being obtained by scripts, in some cases.
   - Affected `MovementSensor`, `InteractSeatable`, and `PlatformGrabbable`.
   - Made player action finding for `PlayerSeater` a bit more reliable, too.

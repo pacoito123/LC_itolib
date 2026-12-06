@@ -16,10 +16,10 @@ namespace itolib.Behaviours.Effects
         /// <summary>
         ///     <c>Collider</c> for the hinderance region.
         /// </summary>
-        /// <remarks><b>NOTE:</b> Only needed for player drowning purposes.</remarks>
+        /// <remarks><b>NOTE:</b> Only needs to be assigned for water purposes.</remarks>
         [Space(5.0f)]
         [Header("Player Hinderer")]
-        [Tooltip("Collider for the hinderance region. NOTE: Only needed for player drowning purposes.")]
+        [Tooltip("Collider for the hinderance region. NOTE: Only needs to be assigned for water purposes.")]
         [SerializeField] private Collider? hindererCollider;
 
         /// <summary>
@@ -76,10 +76,20 @@ namespace itolib.Behaviours.Effects
         [SerializeField] private AnimationCurve? playerSinkingCurveOverride;
 
         /// <summary>
+        ///     Whether the player should be submerged underwater in the hinderance region or not.
+        /// </summary>
+        /// <remarks><b>NOTE:</b> Requires a <c>Collider</c> assigned in the <c>hindererCollider</c> field.</remarks>
+        [Header("Water")]
+        [Tooltip("Whether the player should be submerged underwater in the hinderance region or not. NOTE: Requires a Collider assigned "
+            + "in the 'hindererCollider' field")]
+        [SerializeField] private bool submergePlayer;
+
+        /// <summary>
         ///     Whether the player should be able to drown in the hinderance region or not.
         /// </summary>
-        [Header("Water")]
-        [Tooltip("Whether the player should be able to drown in the hinderance region or not.")]
+        /// <remarks><b>NOTE:</b> Implicitly enables the <c>submergePlayer</c> field, and also requires the <c>hindererCollider</c> field to be assigned.</remarks>
+        [Tooltip("Whether the player should be able to drown in the hinderance region or not. NOTE: Implicitly enables the 'submergePlayer' field, "
+            + "and also requires the 'hindererCollider' field to be assigned.")]
         [SerializeField] private bool drownPlayer;
 
         /// <summary>
@@ -482,7 +492,7 @@ namespace itolib.Behaviours.Effects
                     player.sourcesCausingSinking++;
                     player.sinkingSpeedMultiplier = sinkingSpeedMultiplier;
                 }
-                else if (drownPlayer || (hinderPlayer && allowJumping))
+                else if (submergePlayer || drownPlayer || (hinderPlayer && allowJumping))
                 {
                     // Set water status effect audio.
                     player.statusEffectAudioIndex = 1;
@@ -540,7 +550,7 @@ namespace itolib.Behaviours.Effects
                     player.sourcesCausingSinking--;
                     player.sinkingSpeedMultiplier = 0.0f;
                 }
-                else if (drownPlayer || (hinderPlayer && allowJumping))
+                else if (submergePlayer || drownPlayer || (hinderPlayer && allowJumping))
                 {
                     // Set player as no longer underwater.
                     player.isUnderwater = false;
