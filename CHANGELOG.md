@@ -2,11 +2,10 @@
 
 ## [v0.10.2]
 
-WIP
+Some small fixes for things I overlooked, a couple other small features.
 
 - Added `submergePlayer` field to `PlayerHinderer`, for acting as water while neither slowing down nor drowning the player.
-- Fixed player actions sometimes not being obtained by scripts, in some cases.
-  - Affected `MovementSensor`, `InteractSeatable`, and `PlatformGrabbable`.
+- Fixed player actions not being properly obtained by scripts, in some cases.
   - Made player action finding for `PlayerSeater` a bit more reliable, too.
 - Fixed `checkCollider` field for line of sight based scripts not working properly.
 - Made `muteAudio` field in `PlayerHinderer` actually mute underwater/sinking `AudioSource` components, instead of disabling them.
